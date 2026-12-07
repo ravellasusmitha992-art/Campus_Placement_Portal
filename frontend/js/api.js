@@ -56,6 +56,8 @@ function saveSession(u) {
 }
 
 function logout() {
+    if (!confirm('Are you sure you want to log out?')) return;
+
     localStorage.removeItem('placementUser');
     location.href = 'login.html';
 }
