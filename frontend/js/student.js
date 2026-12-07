@@ -114,6 +114,7 @@ async function loadProfile() {
         toast(err.message);
     }
 }
+function clearProfileForm(){if(!confirm('Clear all fields in the profile form?'))return;const form=document.getElementById('profileForm');if(!form)return;form.reset();form.querySelectorAll('input,textarea,select').forEach(field=>{field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}))});updateSkillsCharacterCount()}
 async function markInterviewAttempted(id){try{await api('/interviews/'+id+'/status?value=ATTEMPTED',{method:'PUT'});toast('Interview marked as attempted');loadStudent()}catch(e){toast(e.message)}}
 
 async function markNotificationRead(id){try{const u=requireRole('student');if(!u)return;await api('/students/'+u.id+'/notifications/'+id+'/read',{method:'PUT'});await loadStudent()}catch(e){toast(e.message)}}
