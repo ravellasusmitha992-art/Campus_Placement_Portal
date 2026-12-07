@@ -1,3 +1,4 @@
+function driveDeadlineCountdown(value){const match=typeof value==='string'&&value.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!match)return '<span class="muted">Date unavailable</span>';const year=Number(match[1]);const month=Number(match[2]);const day=Number(match[3]);const deadline=Date.UTC(year,month-1,day);const parsed=new Date(deadline);if(parsed.getUTCFullYear()!==year||parsed.getUTCMonth()!==month-1||parsed.getUTCDate()!==day)return '<span class="muted">Date unavailable</span>';const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());const daysRemaining=Math.round((deadline-today)/86400000);if(daysRemaining<0)return '<span class="badge red">Closed</span>';const label=daysRemaining===0?'Today':daysRemaining===1?'Tomorrow':daysRemaining+' days';return '<span class="badge green">'+label+'</span>'}
 async function loadPlacements(){
     const u = requireRole('student');
     if(!u) return;
@@ -20,6 +21,10 @@ async function loadPlacements(){
 
                 <p class="muted">
                     Registration: ${d.regStartDate} to ${d.regEndDate}
+                </p>
+
+                <p class="muted">
+                    Application deadline: ${driveDeadlineCountdown(d.regEndDate)}
                 </p>
 
                 <span class="badge">${d.status}</span>
