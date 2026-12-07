@@ -80,3 +80,55 @@ function toast(msg) {
         setTimeout(() => el.style.display = 'none', 2800);
     }
 }
+
+function initializeTableSearch() {
+    document.querySelectorAll('.table-wrap').forEach(tableWrap => {
+        const tbody = tableWrap.querySelector('tbody');
+        if (!tbody || tableWrap.querySelector('.table-search')) return;
+
+        const controls = document.createElement('div');
+        controls.className = 'table-search';
+        controls.style.cssText = 'display:flex;align-items:center;gap:8px;max-width:430px;margin-bottom:12px';
+
+        const searchInput = document.createElement('input');
+        searchInput.type = 'search';
+        searchInput.className = 'search';
+        searchInput.placeholder = 'Search records';
+        searchInput.setAttribute('aria-label', 'Search records');
+        searchInput.style.cssText = 'flex:1;width:100%;min-width:0';
+
+        const clearButton = document.createElement('button');
+        clearButton.type = 'button';
+        clearButton.className = 'btn secondary';
+        clearButton.textContent = '\u00D7';
+        clearButton.setAttribute('aria-label', 'Clear search');
+        clearButton.title = 'Clear search';
+        clearButton.hidden = true;
+        clearButton.style.cssText = 'width:38px;height:38px;flex:none;padding:0;font-size:20px;line-height:1';
+
+        const filterRows = () => {
+            const query = searchInput.value.trim().toLocaleLowerCase();
+            clearButton.hidden = !searchInput.value;
+            Array.from(tbody.rows).forEach(row => {
+                row.hidden = Boolean(query) && !row.textContent.toLocaleLowerCase().includes(query);
+            });
+        };
+
+        searchInput.addEventListener('input', filterRows);
+        clearButton.addEventListener('click', () => {
+            searchInput.value = '';
+            filterRows();
+            searchInput.focus();
+        });
+
+        controls.append(searchInput, clearButton);
+        tableWrap.prepend(controls);
+        new MutationObserver(filterRows).observe(tbody, { childList: true, subtree: true });
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeTableSearch, { once: true });
+} else {
+    initializeTableSearch();
+}
