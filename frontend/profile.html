@@ -57,6 +57,23 @@
             font-size: 12px;
         }
 
+        .resume-information {
+            display: grid;
+            justify-items: start;
+            gap: 6px;
+            margin: 0 0 14px;
+        }
+
+        .resume-information p {
+            margin: 0;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+
+        .resume-information .resume-filename {
+            color: var(--text);
+        }
+
         .profile-title-row {
             display: flex;
             align-items: center;
@@ -260,6 +277,12 @@
             <hr>
 
             <h3>Resume PDF</h3>
+            <section id="resumeInformation" class="resume-information" aria-live="polite">
+                <span id="resumeFileStatus" class="badge">Not uploaded</span>
+                <p id="resumeFileMessage">No resume uploaded yet. Upload a PDF resume to add it to your profile.</p>
+                <p id="resumeFileName" class="resume-filename" hidden><strong>File:</strong> <span id="resumeFileNameValue"></span></p>
+                <p id="resumeFileSize" hidden><strong>Size:</strong> <span id="resumeFileSizeValue"></span></p>
+            </section>
             <form id="resumeForm">
                 <input type="file" name="file" accept="application/pdf" required>
                 <button class="btn" type="submit">Upload Resume</button>

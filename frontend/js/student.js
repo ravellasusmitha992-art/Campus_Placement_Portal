@@ -34,6 +34,7 @@ async function loadProfile() {
         const completionValue = document.getElementById('profileCompletionValue');
         const completionBar = document.getElementById('profileCompletionBar');
         let hasResume = Boolean(s.resume);
+        updateResumeInformation(s.resume);
 
         const updateProfileCompletion = () => {
             if (!completionTrack || !completionValue || !completionBar) return;
@@ -97,14 +98,16 @@ async function loadProfile() {
                 e.preventDefault();
 
                 const fd = new FormData(rf);
+                const file = rf.querySelector('input[type="file"]').files[0];
 
                 try {
-                    await api('/students/' + u.id + '/resume', {
+                    const response = await api('/students/' + u.id + '/resume', {
                         method: 'POST',
                         body: fd
                     });
                     hasResume = true;
                     updateProfileCompletion();
+                    updateResumeInformation(response.data || file.name, file.size);
                     toast('Resume uploaded');
                 } catch (err) {
                     toast(err.message);
@@ -123,3 +126,5 @@ function renderApplicationTimeline(applications,interviews,results,studentId){co
 function timelineRecordMatchesApplication(record,application,studentId,applications){const relatedStudentId=record.studentId??record.student?.id;if(relatedStudentId!=null&&String(relatedStudentId)!==String(studentId))return false;const relatedApplicationId=record.applicationId??record.application?.id;if(relatedApplicationId!=null)return application.id!=null&&String(relatedApplicationId)===String(application.id);const relatedDriveId=record.driveId??record.drive?.id;if(relatedDriveId!=null)return application.driveId!=null&&String(relatedDriveId)===String(application.driveId);const normalize=value=>String(value||'').trim().toLocaleLowerCase();const candidates=applications.filter(candidate=>normalize(candidate.company)===normalize(application.company)&&normalize(candidate.role)===normalize(application.role));return candidates.length===1&&normalize(record.company)===normalize(application.company)&&normalize(record.role)===normalize(application.role)}
 function formatApplicationTimelineDate(value){const date=new Date(value);return Number.isNaN(date.getTime())?String(value):date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
 function updateSkillsCharacterCount(field){const skillsField=field||document.getElementById('skills');const count=document.getElementById('skillsCharacterCount');if(!skillsField||!count)return;count.textContent=skillsField.value.length+'/'+skillsField.maxLength}
+function updateResumeInformation(filename,sizeBytes){const status=document.getElementById('resumeFileStatus');const message=document.getElementById('resumeFileMessage');const filenameRow=document.getElementById('resumeFileName');const filenameValue=document.getElementById('resumeFileNameValue');const sizeRow=document.getElementById('resumeFileSize');const sizeValue=document.getElementById('resumeFileSizeValue');if(!status||!message||!filenameRow||!filenameValue||!sizeRow||!sizeValue)return;const savedFilename=typeof filename==='string'?filename.trim():'';const uploaded=Boolean(savedFilename);status.className=uploaded?'badge green':'badge';status.textContent=uploaded?'Uploaded':'Not uploaded';message.textContent=uploaded?'Your resume is uploaded.':'No resume uploaded yet. Upload a PDF resume to add it to your profile.';filenameRow.hidden=!uploaded;filenameValue.textContent=savedFilename;const hasSize=uploaded&&Number.isFinite(sizeBytes)&&sizeBytes>=0;sizeRow.hidden=!hasSize;if(hasSize)sizeValue.textContent=formatResumeFileSize(sizeBytes)}
+function formatResumeFileSize(sizeBytes){return sizeBytes>=1024*1024?(sizeBytes/(1024*1024)).toFixed(1)+' MB':(sizeBytes/1024).toFixed(1)+' KB'}
