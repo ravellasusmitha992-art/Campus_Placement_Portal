@@ -5,6 +5,52 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Profile</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-completion {
+            margin-bottom: 20px;
+            padding: 14px 0 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-completion-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .profile-completion-heading h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .profile-completion-value {
+            color: var(--primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .profile-completion-track {
+            height: 8px;
+            margin-top: 10px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: var(--border);
+        }
+
+        .profile-completion-bar {
+            width: 0;
+            height: 100%;
+            background: var(--success);
+            transition: width 0.25s ease;
+        }
+
+        .profile-completion-message {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
     <header class="topbar">
@@ -19,6 +65,19 @@
     <main class="container">
         <div class="card form">
             <h2>Academic & Personal Profile</h2>
+
+            <section class="profile-completion" aria-labelledby="profileCompletionTitle">
+                <div class="profile-completion-heading">
+                    <h3 id="profileCompletionTitle">Profile completion</h3>
+                    <span id="profileCompletionValue" class="profile-completion-value">0%</span>
+                </div>
+                <div id="profileCompletionTrack" class="profile-completion-track"
+                     role="progressbar" aria-label="Profile completion" aria-valuemin="0"
+                     aria-valuemax="100" aria-valuenow="0">
+                    <div id="profileCompletionBar" class="profile-completion-bar"></div>
+                </div>
+                <p class="profile-completion-message">Complete your profile to improve your placement readiness.</p>
+            </section>
 
             <form id="profileForm" class="form-grid">
                 <div class="field">

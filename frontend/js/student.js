@@ -23,6 +23,34 @@ async function loadProfile() {
             if (el) el.value = s[k] ?? '';
         });
 
+        const completionFields = ['name', 'rollNumber', 'email', 'phone', 'department', 'cgpa']
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
+        const resumeField = document.querySelector('#resumeForm input[type="file"]');
+        const completionTrack = document.getElementById('profileCompletionTrack');
+        const completionValue = document.getElementById('profileCompletionValue');
+        const completionBar = document.getElementById('profileCompletionBar');
+        let hasResume = Boolean(s.resume);
+
+        const updateProfileCompletion = () => {
+            if (!completionTrack || !completionValue || !completionBar) return;
+
+            const totalFields = completionFields.length + (resumeField ? 1 : 0);
+            const completedFields = completionFields.filter(field => field.value.trim()).length
+                + (resumeField && hasResume ? 1 : 0);
+            const percentage = totalFields ? Math.round(completedFields / totalFields * 100) : 0;
+
+            completionValue.textContent = percentage + '%';
+            completionBar.style.width = percentage + '%';
+            completionTrack.setAttribute('aria-valuenow', percentage);
+        };
+
+        completionFields.forEach(field => {
+            field.addEventListener('input', updateProfileCompletion);
+            field.addEventListener('change', updateProfileCompletion);
+        });
+        updateProfileCompletion();
+
         const f = document.getElementById('profileForm');
 
         if (f) {
@@ -72,6 +100,8 @@ async function loadProfile() {
                         method: 'POST',
                         body: fd
                     });
+                    hasResume = true;
+                    updateProfileCompletion();
                     toast('Resume uploaded');
                 } catch (err) {
                     toast(err.message);
