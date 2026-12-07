@@ -1,16 +1,16 @@
-function createStudentEmailCopyButton(getEmail) {
+function createStudentCopyButton(getValue, options) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'btn secondary copy-email-button';
+    button.className = 'btn secondary ' + options.className;
     button.textContent = 'Copy';
-    button.setAttribute('aria-label', 'Copy student email');
-    button.title = 'Copy student email';
+    button.setAttribute('aria-label', options.accessibleName);
+    button.title = options.accessibleName;
     button.style.cssText = 'height:38px;flex:none;padding:0 10px;font-size:13px';
 
     button.addEventListener('click', async () => {
-        const email = String(getEmail() || '').trim();
-        if (!email) {
-            toast('No student email available to copy');
+        const value = String(getValue() || '').trim();
+        if (!value) {
+            toast(options.emptyMessage);
             return;
         }
 
@@ -19,14 +19,34 @@ function createStudentEmailCopyButton(getEmail) {
                 throw new Error('Clipboard API is unavailable');
             }
 
-            await navigator.clipboard.writeText(email);
-            toast('Email copied successfully');
+            await navigator.clipboard.writeText(value);
+            toast(options.successMessage);
         } catch (error) {
-            toast('Unable to copy email. Please check clipboard permissions and try again.');
+            toast(options.errorMessage);
         }
     });
 
     return button;
+}
+
+function createStudentEmailCopyButton(getEmail) {
+    return createStudentCopyButton(getEmail, {
+        className: 'copy-email-button',
+        accessibleName: 'Copy student email',
+        emptyMessage: 'No student email available to copy',
+        successMessage: 'Email copied successfully',
+        errorMessage: 'Unable to copy email. Please check clipboard permissions and try again.'
+    });
+}
+
+function createStudentRollNumberCopyButton(getRollNumber) {
+    return createStudentCopyButton(getRollNumber, {
+        className: 'copy-roll-number-button',
+        accessibleName: 'Copy student roll number',
+        emptyMessage: 'No student roll number available to copy',
+        successMessage: 'Roll number copied successfully',
+        errorMessage: 'Unable to copy roll number. Please check clipboard permissions and try again.'
+    });
 }
 
 function initializeStudentEmailCopy() {
@@ -64,6 +84,16 @@ function initializeStudentEmailCopy() {
         profileEmail.before(control);
         profileEmail.style.cssText += ';flex:1;min-width:0';
         control.append(profileEmail, createStudentEmailCopyButton(() => profileEmail.value));
+    }
+
+    const profileRollNumber = document.getElementById('rollNumber');
+    if (profileRollNumber && !profileRollNumber.closest('.copy-roll-number-control')) {
+        const control = document.createElement('div');
+        control.className = 'copy-roll-number-control';
+        control.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%';
+        profileRollNumber.before(control);
+        profileRollNumber.style.cssText += ';flex:1;min-width:0';
+        control.append(profileRollNumber, createStudentRollNumberCopyButton(() => profileRollNumber.value));
     }
 }
 
