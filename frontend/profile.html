@@ -50,6 +50,12 @@
             color: var(--muted);
             font-size: 14px;
         }
+
+        .character-count {
+            align-self: flex-end;
+            color: var(--muted);
+            font-size: 12px;
+        }
     </style>
 </head>
 <body>
@@ -142,7 +148,8 @@
 
                 <div class="field full">
                     <label>Skills</label>
-                    <textarea id="skills" name="skills"></textarea>
+                    <textarea id="skills" name="skills" maxlength="500" oninput="updateSkillsCharacterCount(this)"></textarea>
+                    <small id="skillsCharacterCount" class="character-count" aria-live="polite">0/500</small>
                 </div>
 
                 <div class="field full">
