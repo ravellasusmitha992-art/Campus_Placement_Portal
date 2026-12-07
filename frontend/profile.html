@@ -56,6 +56,100 @@
             color: var(--muted);
             font-size: 12px;
         }
+
+        .profile-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .profile-title-row h2 {
+            margin: 0;
+        }
+
+        @media (max-width: 480px) {
+            .profile-title-row {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media print {
+            @page {
+                margin: 14mm;
+            }
+
+            body {
+                background: #fff;
+                color: #111;
+                font-size: 11pt;
+            }
+
+            .topbar,
+            .profile-title-row button,
+            .profile-completion,
+            #profileForm button,
+            #resumeForm,
+            main > .card.form > h3,
+            .character-count,
+            #toast,
+            hr {
+                display: none !important;
+            }
+
+            .container,
+            .card.form {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                background: #fff;
+                box-shadow: none;
+            }
+
+            .profile-title-row {
+                margin-bottom: 20px;
+            }
+
+            #profileForm {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px 24px;
+            }
+
+            #profileForm .field {
+                break-inside: avoid;
+            }
+
+            #profileForm .field.full {
+                grid-column: 1 / -1;
+            }
+
+            #profileForm label {
+                font-size: 9pt;
+            }
+
+            #profileForm input,
+            #profileForm textarea {
+                width: 100%;
+                padding: 5px 0;
+                border: 0;
+                border-bottom: 1px solid #999;
+                border-radius: 0;
+                background: #fff;
+                color: #111;
+                font-size: 11pt;
+                box-shadow: none;
+            }
+
+            #profileForm textarea {
+                min-height: 48px;
+                resize: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -70,7 +164,10 @@
 
     <main class="container">
         <div class="card form">
-            <h2>Academic & Personal Profile</h2>
+            <div class="profile-title-row">
+                <h2>Academic & Personal Profile</h2>
+                <button class="btn secondary" type="button" onclick="window.print()">Print Profile</button>
+            </div>
 
             <section class="profile-completion" aria-labelledby="profileCompletionTitle">
                 <div class="profile-completion-heading">
