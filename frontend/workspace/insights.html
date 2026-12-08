@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparation insights</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="insights/style.css">
+</head>
+<body>
+<main class="workspace">
+<nav aria-label="Workspace navigation">
+<a href="../student-dashboard.html">Dashboard</a>
+<a href="calendar.html">Deadline calendar</a><a href="finder.html">Workspace search</a><a href="insights.html">Preparation insights</a><a href="backup.html">Workspace backup</a><a href="weekly.html">Weekly review</a>
+</nav>
+<h1>Preparation insights</h1>
+<p>Review recorded practice activity and skill gaps. These figures are descriptive, not placement predictions.</p>
+<p id="message" role="status" aria-live="polite"></p>
+<div class="workspace-filters"><select id="period" aria-label="Activity period"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option><option value="0">All dates</option></select></div><div id="stats" class="workspace-stats"></div><h2>Skill gaps (all records)</h2><div id="gaps"></div><h2>Aptitude by topic</h2><div id="topics"></div><h2>Interview practice by round</h2><div id="rounds"></div>
+</main>
+<script src="../js/api.js"></script>
+<script type="module" src="insights/index.js"></script>
+</body>
+</html>

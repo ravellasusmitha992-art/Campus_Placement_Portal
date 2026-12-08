@@ -1,0 +1,4 @@
+.workspace progress {display:block;width:100%;height:16px;accent-color:#17645e}
+#topics,#rounds,#gaps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.workspace-record h3 {overflow-wrap:anywhere}
+.workspace-record {margin:0 0 8px}
