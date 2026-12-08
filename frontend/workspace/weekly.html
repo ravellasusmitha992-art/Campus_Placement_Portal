@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly review</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="weekly/style.css">
+</head>
+<body>
+<main class="workspace">
+<nav aria-label="Workspace navigation">
+<a href="../student-dashboard.html">Dashboard</a>
+<a href="calendar.html">Deadline calendar</a><a href="finder.html">Workspace search</a><a href="insights.html">Preparation insights</a><a href="backup.html">Workspace backup</a><a href="weekly.html">Weekly review</a>
+</nav>
+<h1>Weekly review</h1>
+<p>Review dated activity and upcoming deadlines for a selected week. Save a personal reflection on this browser.</p>
+<p id="message" role="status" aria-live="polite"></p>
+<div class="workspace-filters"><button id="prev">Previous week</button><button id="today">Current week</button><button id="next">Next week</button></div><h2 id="range"></h2><div id="stats" class="workspace-stats"></div><h2>Upcoming deadlines in selected week</h2><div id="deadlines"></div><section class="workspace-panel"><h2>Reflection</h2><form id="review"><label>Wins<textarea name="wins" maxlength="2000"></textarea></label><label>Challenges<textarea name="challenges" maxlength="2000"></textarea></label><label>Next steps<textarea name="next" maxlength="2000"></textarea></label><button type="submit">Save reflection</button></form><button id="export">Download weekly summary</button></section>
+</main>
+<script src="../js/api.js"></script>
+<script type="module" src="weekly/index.js"></script>
+</body>
+</html>
