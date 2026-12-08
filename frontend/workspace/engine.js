@@ -96,6 +96,7 @@ export function start(config, metrics, decorate) {
                 record[field.key] = String(record[field.key] ?? '').trim();
                 if (field.required && !record[field.key]) throw new Error(`${field.label} is required.`);
             }
+            if (typeof config.validate === 'function') config.validate(record);
             if (editing) record.id = editing;
             store.save(record);
             reset();

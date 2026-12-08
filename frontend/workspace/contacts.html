@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recruiter contact tracker</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="contacts/style.css">
+</head>
+<body>
+<main class="workspace">
+<nav aria-label="Workspace navigation"><a href="../student-dashboard.html">Dashboard</a><a href="planner.html">Placement task planner</a><a href="practice.html">Interview practice log</a><a href="offers.html">Offer comparison</a><a href="contacts.html">Recruiter contact tracker</a><a href="shortlist.html">Personal drive shortlist</a></nav>
+<h1>Recruiter contact tracker</h1>
+<p>Keep personal follow-up notes and recruiter contacts. Records are stored only in this browser, not on the placement server.</p>
+<div id="stats" class="workspace-stats"></div>
+<div class="workspace-layout">
+<section class="workspace-panel">
+<h2>Record details</h2>
+<form id="record-form">
+<div id="fields"></div>
+<div class="workspace-actions"><button id="save" type="submit">Add record</button><button id="reset" type="button">Clear</button></div>
+</form>
+<p id="message" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>Saved records</h2>
+<div class="workspace-filters"><input id="search" type="search" placeholder="Search records" aria-label="Search records"><select id="filters" aria-label="Filter by status"><option value="">All statuses</option></select><button id="export" type="button">Export CSV</button></div>
+<p id="count" aria-live="polite"></p>
+<div id="records"></div>
+</section>
+</div>
+</main>
+<script src="../js/api.js"></script>
+<script type="module" src="contacts/index.js"></script>
+</body>
+</html>
