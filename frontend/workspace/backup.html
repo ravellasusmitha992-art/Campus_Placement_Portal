@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace backup</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="backup/style.css">
+</head>
+<body>
+<main class="workspace">
+<nav aria-label="Workspace navigation">
+<a href="../student-dashboard.html">Dashboard</a>
+<a href="calendar.html">Deadline calendar</a><a href="finder.html">Workspace search</a><a href="insights.html">Preparation insights</a><a href="backup.html">Workspace backup</a><a href="weekly.html">Weekly review</a>
+</nav>
+<h1>Workspace backup</h1>
+<p>Export or merge personal records. Backup files may contain private notes and contact information. Keep them secure.</p>
+<p id="message" role="status" aria-live="polite"></p>
+<section class="workspace-panel"><h2>Export</h2><div id="modules"></div><button id="export">Download selected records</button></section><section class="workspace-panel"><h2>Import</h2><label>Choose a workspace backup<input id="file" type="file" accept=".json,application/json"></label><div id="preview"></div><button id="apply" disabled>Merge new records</button></section>
+</main>
+<script src="../js/api.js"></script>
+<script type="module" src="backup/index.js"></script>
+</body>
+</html>

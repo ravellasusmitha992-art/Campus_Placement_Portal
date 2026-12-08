@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace search</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="finder/style.css">
+</head>
+<body>
+<main class="workspace">
+<nav aria-label="Workspace navigation">
+<a href="../student-dashboard.html">Dashboard</a>
+<a href="calendar.html">Deadline calendar</a><a href="finder.html">Workspace search</a><a href="insights.html">Preparation insights</a><a href="backup.html">Workspace backup</a><a href="weekly.html">Weekly review</a>
+</nav>
+<h1>Workspace search</h1>
+<p>Search across all ten personal tools. Results reflect records saved on this browser.</p>
+<p id="message" role="status" aria-live="polite"></p>
+<div class="workspace-filters"><input id="query" type="search" placeholder="Search words" aria-label="Search words"><select id="module" aria-label="Module"><option value="">All modules</option></select><select id="order" aria-label="Sort"><option value="score">Relevance</option><option value="recent">Recently edited</option><option value="title">Title</option></select></div><p id="count"></p><div id="results"></div><button id="more" hidden>Show more</button>
+</main>
+<script src="../js/api.js"></script>
+<script type="module" src="finder/index.js"></script>
+</body>
+</html>
