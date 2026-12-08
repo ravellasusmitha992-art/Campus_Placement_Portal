@@ -1,0 +1,3 @@
+.workspace { --accent: #78588d; }
+.workspace h1 { color: var(--accent); }
+.workspace-record h3 { color: var(--accent); }
