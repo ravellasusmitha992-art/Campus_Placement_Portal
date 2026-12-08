@@ -1,0 +1,4 @@
+#deadlines {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:20px}
+#review textarea {min-height:100px}
+#export {margin-top:12px}
+.workspace-record a {color:#17645e}
