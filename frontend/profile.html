@@ -1,1 +1,300 @@
-<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile</title><link rel="stylesheet" href="css/style.css"></head><body><header class="topbar"><div class="brand">Student Profile</div><nav><a href="student-dashboard.html">Dashboard</a><a href="placements.html">Drives</a><button class="btn danger" onclick="logout()">Logout</button></nav></header><main class="container"><div class="card form"><h2>Academic & Personal Profile</h2><form id="profileForm" class="form-grid"><div class="field"><label>Roll Number</label><input id="rollNumber" name="rollNumber" required></div><div class="field"><label>Name</label><input id="name" name="name" required></div><div class="field"><label>Email</label><input id="email" name="email" type="email" required></div><div class="field"><label>Phone</label><input id="phone" name="phone" required></div><div class="field"><label>Department</label><input id="department" name="department" required></div><div class="field"><label>Course</label><input id="course" name="course" required></div><div class="field"><label>Graduation Year</label><input id="graduationYear" name="graduationYear" type="number"></div><div class="field"><label>10th %</label><input id="tenthPercentage" name="tenthPercentage" type="number" step="0.01"></div><div class="field"><label>12th %</label><input id="twelfthPercentage" name="twelfthPercentage" type="number" step="0.01"></div><div class="field"><label>CGPA</label><input id="cgpa" name="cgpa" type="number" step="0.01"></div><div class="field"><label>Backlogs</label><input id="backlogs" name="backlogs" type="number"></div><div class="field full"><label>Skills</label><textarea id="skills" name="skills"></textarea></div><div class="field full"><button class="btn">Save Profile</button></div></form><hr><h3>Resume PDF</h3><form id="resumeForm"><input type="file" name="file" accept="application/pdf" required><button class="btn" type="submit">Upload Resume</button></form></div></main><div id="toast" class="toast"></div><script src="js/api.js"></script><script src="js/student.js"></script><script>loadProfile()</script></body></html>
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-completion {
+            margin-bottom: 20px;
+            padding: 14px 0 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-completion-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .profile-completion-heading h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .profile-completion-value {
+            color: var(--primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .profile-completion-track {
+            height: 8px;
+            margin-top: 10px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: var(--border);
+        }
+
+        .profile-completion-bar {
+            width: 0;
+            height: 100%;
+            background: var(--success);
+            transition: width 0.25s ease;
+        }
+
+        .profile-completion-message {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .character-count {
+            align-self: flex-end;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .resume-information {
+            display: grid;
+            justify-items: start;
+            gap: 6px;
+            margin: 0 0 14px;
+        }
+
+        .resume-information p {
+            margin: 0;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+
+        .resume-information .resume-filename {
+            color: var(--text);
+        }
+
+        .profile-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .profile-title-row h2 {
+            margin: 0;
+        }
+
+        @media (max-width: 480px) {
+            .profile-title-row {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media print {
+            @page {
+                margin: 14mm;
+            }
+
+            body {
+                background: #fff;
+                color: #111;
+                font-size: 11pt;
+            }
+
+            .topbar,
+            .profile-title-row button,
+            .profile-completion,
+            #profileForm button,
+            #resumeForm,
+            main > .card.form > h3,
+            .character-count,
+            #toast,
+            hr {
+                display: none !important;
+            }
+
+            .container,
+            .card.form {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                background: #fff;
+                box-shadow: none;
+            }
+
+            .profile-title-row {
+                margin-bottom: 20px;
+            }
+
+            #profileForm {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px 24px;
+            }
+
+            #profileForm .field {
+                break-inside: avoid;
+            }
+
+            #profileForm .field.full {
+                grid-column: 1 / -1;
+            }
+
+            #profileForm label {
+                font-size: 9pt;
+            }
+
+            #profileForm input,
+            #profileForm textarea {
+                width: 100%;
+                padding: 5px 0;
+                border: 0;
+                border-bottom: 1px solid #999;
+                border-radius: 0;
+                background: #fff;
+                color: #111;
+                font-size: 11pt;
+                box-shadow: none;
+            }
+
+            #profileForm textarea {
+                min-height: 48px;
+                resize: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Student Profile</div>
+        <nav>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="placements.html">Drives</a>
+            <button class="btn danger" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="card form">
+            <div class="profile-title-row">
+                <h2>Academic & Personal Profile</h2>
+                <button class="btn secondary" type="button" onclick="window.print()">Print Profile</button>
+            </div>
+
+            <section class="profile-completion" aria-labelledby="profileCompletionTitle">
+                <div class="profile-completion-heading">
+                    <h3 id="profileCompletionTitle">Profile completion</h3>
+                    <span id="profileCompletionValue" class="profile-completion-value">0%</span>
+                </div>
+                <div id="profileCompletionTrack" class="profile-completion-track"
+                     role="progressbar" aria-label="Profile completion" aria-valuemin="0"
+                     aria-valuemax="100" aria-valuenow="0">
+                    <div id="profileCompletionBar" class="profile-completion-bar"></div>
+                </div>
+                <p class="profile-completion-message">Complete your profile to improve your placement readiness.</p>
+            </section>
+
+            <form id="profileForm" class="form-grid">
+                <div class="field">
+                    <label>Roll Number</label>
+                    <input id="rollNumber" name="rollNumber" required>
+                </div>
+
+                <div class="field">
+                    <label>Name</label>
+                    <input id="name" name="name" required>
+                </div>
+
+                <div class="field">
+                    <label>Email</label>
+                    <input id="email" name="email" type="email" required>
+                </div>
+
+                <div class="field">
+                    <label>Phone</label>
+                    <input id="phone" name="phone" type="tel" required>
+                </div>
+
+                <div class="field">
+                    <label>Department</label>
+                    <input id="department" name="department" required>
+                </div>
+
+                <div class="field">
+                    <label>Course</label>
+                    <input id="course" name="course" required>
+                </div>
+
+                <div class="field">
+                    <label>Graduation Year</label>
+                    <input id="graduationYear" name="graduationYear"
+                           type="number" min="2000" max="2100" step="1">
+                </div>
+
+                <div class="field">
+                    <label>10th %</label>
+                    <input id="tenthPercentage" name="tenthPercentage"
+                           type="number" min="0" max="100" step="0.01">
+                </div>
+
+                <div class="field">
+                    <label>12th %</label>
+                    <input id="twelfthPercentage" name="twelfthPercentage"
+                           type="number" min="0" max="100" step="0.01">
+                </div>
+
+                <div class="field">
+                    <label>CGPA</label>
+                    <input id="cgpa" name="cgpa"
+                           type="number" min="0" max="10" step="0.01">
+                </div>
+
+                <div class="field">
+                    <label>Backlogs</label>
+                    <input id="backlogs" name="backlogs"
+                           type="number" min="0" step="1">
+                </div>
+
+                <div class="field full">
+                    <label>Skills</label>
+                    <textarea id="skills" name="skills" maxlength="500" oninput="updateSkillsCharacterCount(this)"></textarea>
+                    <small id="skillsCharacterCount" class="character-count" aria-live="polite">0/500</small>
+                </div>
+
+                <div class="field full">
+                    <div class="actions">
+                        <button class="btn" type="submit">Save Profile</button>
+                        <button class="btn secondary" type="button" onclick="clearProfileForm()">Clear Form</button>
+                    </div>
+                </div>
+            </form>
+
+            <hr>
+
+            <h3>Resume PDF</h3>
+            <section id="resumeInformation" class="resume-information" aria-live="polite">
+                <span id="resumeFileStatus" class="badge">Not uploaded</span>
+                <p id="resumeFileMessage">No resume uploaded yet. Upload a PDF resume to add it to your profile.</p>
+                <p id="resumeFileName" class="resume-filename" hidden><strong>File:</strong> <span id="resumeFileNameValue"></span></p>
+                <p id="resumeFileSize" hidden><strong>Size:</strong> <span id="resumeFileSizeValue"></span></p>
+            </section>
+            <form id="resumeForm">
+                <input type="file" name="file" accept="application/pdf" required>
+                <button class="btn" type="submit">Upload Resume</button>
+            </form>
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/copy-email.js"></script>
+    <script src="js/student.js"></script>
+    <script>loadProfile()</script>
+</body>
+</html>
