@@ -1,0 +1,6 @@
+.workspace-panel {margin-bottom:20px}
+#modules {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:16px}
+#modules label {display:flex;align-items:center;gap:8px;font-weight:400;margin:0}
+#modules input {width:auto}
+.workspace button:disabled {opacity:.5;cursor:not-allowed}
+#preview {margin:12px 0}
