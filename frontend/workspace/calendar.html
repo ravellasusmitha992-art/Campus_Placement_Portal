@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadline calendar</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="calendar/style.css">
+</head>
+<body>
+<main class="workspace">
+<nav aria-label="Workspace navigation">
+<a href="../student-dashboard.html">Dashboard</a>
+<a href="calendar.html">Deadline calendar</a><a href="finder.html">Workspace search</a><a href="insights.html">Preparation insights</a><a href="backup.html">Workspace backup</a><a href="weekly.html">Weekly review</a>
+</nav>
+<h1>Deadline calendar</h1>
+<p>Review dated preparation records across your personal workspace. Completed records may still appear.</p>
+<p id="message" role="status" aria-live="polite"></p>
+<div class="workspace-filters"><button id="prev">Previous month</button><button id="today">Current month</button><button id="next">Next month</button><select id="module" aria-label="Module"><option value="">All modules</option></select></div>
+<h2 id="month"></h2><div id="calendar" class="calendar-grid"></div><h2 id="selected">Selected day</h2><div id="events"></div><button id="export">Download calendar (.ics)</button>
+</main>
+<script src="../js/api.js"></script>
+<script type="module" src="calendar/index.js"></script>
+</body>
+</html>
