@@ -1,0 +1,24 @@
+body { background: #f4f7fa; color: #172c3d; }
+.workspace { max-width: 1100px; margin: auto; padding: 24px; }
+.workspace nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.workspace nav a { color: #17645e; }
+.workspace-layout { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+.workspace-panel, .workspace-record, .workspace-stat { background: white; border: 1px solid #dbe4e8; border-radius: 12px; padding: 18px; }
+.workspace-panel label { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; }
+.workspace input, .workspace select, .workspace textarea { width: 100%; padding: 10px; border: 1px solid #aabac3; border-radius: 6px; box-sizing: border-box; font: inherit; }
+.workspace textarea { min-height: 85px; resize: vertical; }
+.workspace button { border: 1px solid #17645e; color: #17645e; background: white; border-radius: 7px; padding: 9px 14px; cursor: pointer; font: inherit; }
+.workspace button[type=submit] { background: #17645e; color: white; }
+.workspace :focus-visible { outline: 3px solid #237ec8; outline-offset: 2px; }
+.workspace-actions, .workspace-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.workspace-filters > * { flex: 1 1 120px; }
+.workspace-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 18px 0; }
+.workspace-stat { display: grid; gap: 8px; }
+.workspace-stat strong { font-size: 1.6rem; }
+.workspace-record { margin-bottom: 12px; border-left: 4px solid var(--accent, #17645e); overflow-wrap: anywhere; }
+.workspace-record dl { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+.workspace-record dt { font-weight: 600; }
+.workspace-record dd { margin: 0; white-space: pre-wrap; }
+.workspace-note { background: #eff5f5; padding: 10px; border-radius: 6px; }
+@media (max-width: 760px) { .workspace-layout { grid-template-columns: 1fr; } .workspace { padding: 12px; } }
+@media print { .workspace-panel, .workspace-filters, .workspace-actions, .workspace nav { display: none; } .workspace-layout { display: block; } .workspace-record { break-inside: avoid; } }
