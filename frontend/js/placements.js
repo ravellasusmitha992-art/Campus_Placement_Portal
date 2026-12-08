@@ -1,25 +1,50 @@
-let placementDriveData = [];
+function driveDeadlineCountdown(value){const match=typeof value==='string'&&value.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!match)return '<span class="muted">Date unavailable</span>';const year=Number(match[1]);const month=Number(match[2]);const day=Number(match[3]);const deadline=Date.UTC(year,month-1,day);const parsed=new Date(deadline);if(parsed.getUTCFullYear()!==year||parsed.getUTCMonth()!==month-1||parsed.getUTCDate()!==day)return '<span class="muted">Date unavailable</span>';const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());const daysRemaining=Math.round((deadline-today)/86400000);if(daysRemaining<0)return '<span class="badge red">Closed</span>';const label=daysRemaining===0?'Today':daysRemaining===1?'Tomorrow':daysRemaining+' days';return '<span class="badge green">'+label+'</span>'}
+async function loadPlacements(){
+    const u = requireRole('student');
+    if(!u) return;
 
-async function loadPlacements() {
-    const user = requireRole('student');
-    if (!user) return;
-    setStudentIdentity(user);
-    refreshStudentNotificationBell(user);
-    const element = document.getElementById('placements');
-    if (!element) return;
+    const el = document.getElementById('placements');
+    if(!el) return;
 
-    try {
-        placementDriveData = await api('/drives');
-        renderPlacementList();
-        const search = document.getElementById('placementSearch');
-        const status = document.getElementById('placementStatusFilter');
-        const sort = document.getElementById('placementSort');
-        if (search) search.addEventListener('input', renderPlacementList);
-        if (status) status.addEventListener('change', renderPlacementList);
-        if (sort) sort.addEventListener('change', renderPlacementList);
-    } catch (error) {
-        toast(error.message);
-        element.innerHTML = '<div class="student-empty-state"><strong>Opportunities are temporarily unavailable</strong>Please refresh the page to try again.</div>';
+    try{
+        const rows = await api('/drives');
+
+        el.innerHTML = rows.map(d => `
+            <div class="card">
+                <h3>${d.company} — ${d.jobRole}</h3>
+
+                <p>
+                    ${d.jobLocation} ·
+                    ${d.salaryPackage} LPA ·
+                    ${d.driveDate}
+                </p>
+
+                <p class="muted">
+                    Registration: ${d.regStartDate} to ${d.regEndDate}
+                </p>
+
+                <p class="muted">
+                    Application deadline: ${driveDeadlineCountdown(d.regEndDate)}
+                </p>
+
+                <span class="badge">${d.status}</span>
+
+                <div class="actions">
+                    ${d.applicationLink
+                        ? `<a class="btn secondary"
+                             href="${d.applicationLink}"
+                             target="_blank"
+                             rel="noopener noreferrer">
+                             Company Registration
+                           </a>`
+                        : ''
+                    }
+                </div>
+            </div>
+        `).join('');
+
+    }catch(e){
+        toast(e.message);
     }
 }
 
