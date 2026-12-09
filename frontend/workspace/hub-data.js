@@ -1,3 +1,8 @@
+import followups from "./followups/model.js";
+import discussions from "./discussions/model.js";
+import credentials from "./credentials/model.js";
+import revision from "./revision/model.js";
+import relocation from "./relocation/model.js";
 import coding from "./coding/model.js";
 import expenses from "./expenses/model.js";
 import eligibility from "./eligibility/model.js";
@@ -15,6 +20,12 @@ import networking from "./networking/model.js";
 import projects from "./projects/model.js";
 import { createStore } from './storage.js';
 export const catalog = [
+    { config: followups, label: "Application follow-up tracker", page: "followups.html" },
+    { config: discussions, label: "Group discussion practice", page: "discussions.html" },
+    { config: credentials, label: "Certification progress", page: "credentials.html" },
+    { config: revision, label: "Technical revision queue", page: "revision.html" },
+    { config: relocation, label: "Relocation budget planner", page: "relocation.html" },
+
     { config: planner, label: 'Placement tasks', page: "planner.html" },
     { config: practice, label: 'Interview practice', page: "practice.html" },
     { config: offers, label: 'Offers', page: "offers.html" },
