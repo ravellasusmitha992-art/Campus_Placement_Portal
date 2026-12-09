@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group discussion practice</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="discussions/style.css">
+</head>
+<body>
+<main class="workspace workspace-discussions">
+<nav aria-label="Workspace navigation"><a href="../student-dashboard.html">Dashboard</a><a href="calendar.html">Calendar</a><a href="finder.html">Search</a></nav>
+<h1>Group discussion practice</h1>
+<p>Review speaking, listening, reasoning and teamwork after mock discussions. Records remain in this browser.</p>
+<div id="stats" class="workspace-stats"></div>
+<div class="workspace-layout">
+<section class="workspace-panel">
+<h2>Record details</h2>
+<form id="record-form">
+<div id="fields"></div>
+<div class="workspace-actions"><button id="save" type="submit">Add record</button><button id="reset" type="button">Clear</button></div>
+</form>
+<p id="message" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>Saved records</h2>
+<div class="workspace-filters"><input id="search" type="search" placeholder="Search records" aria-label="Search records"><select id="filters" aria-label="Filter by status"><option value="">All statuses</option></select><button id="export" type="button">Export CSV</button></div>
+<p id="count" aria-live="polite"></p>
+<div id="records"></div>
+</section>
+</div>
+</main>
+<script src="../js/api.js"></script>
+<script type="module" src="discussions/index.js"></script>
+</body>
+</html>
