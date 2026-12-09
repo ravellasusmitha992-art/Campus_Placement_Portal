@@ -1,3 +1,13 @@
+import followups from "./followups/model.js";
+import discussions from "./discussions/model.js";
+import credentials from "./credentials/model.js";
+import revision from "./revision/model.js";
+import relocation from "./relocation/model.js";
+import coding from "./coding/model.js";
+import expenses from "./expenses/model.js";
+import eligibility from "./eligibility/model.js";
+import documents from "./documents/model.js";
+import studyhours from "./studyhours/model.js";
 import planner from "./planner/model.js";
 import practice from "./practice/model.js";
 import offers from "./offers/model.js";
@@ -10,6 +20,12 @@ import networking from "./networking/model.js";
 import projects from "./projects/model.js";
 import { createStore } from './storage.js';
 export const catalog = [
+    { config: followups, label: "Application follow-up tracker", page: "followups.html" },
+    { config: discussions, label: "Group discussion practice", page: "discussions.html" },
+    { config: credentials, label: "Certification progress", page: "credentials.html" },
+    { config: revision, label: "Technical revision queue", page: "revision.html" },
+    { config: relocation, label: "Relocation budget planner", page: "relocation.html" },
+
     { config: planner, label: 'Placement tasks', page: "planner.html" },
     { config: practice, label: 'Interview practice', page: "practice.html" },
     { config: offers, label: 'Offers', page: "offers.html" },
@@ -20,6 +36,11 @@ export const catalog = [
     { config: aptitude, label: 'Aptitude', page: "aptitude.html" },
     { config: networking, label: 'Networking', page: "networking.html" },
     { config: projects, label: 'Projects', page: "projects.html" },
+    { config: coding, label: "Coding challenge review", page: "coding.html" },
+    { config: expenses, label: "Interview expense planner", page: "expenses.html" },
+    { config: eligibility, label: "Drive eligibility evaluator", page: "eligibility.html" },
+    { config: documents, label: "Application document checklist", page: "documents.html" },
+    { config: studyhours, label: "Preparation time journal", page: "studyhours.html" },
 ];
 export function currentUser() {
     const user = session();

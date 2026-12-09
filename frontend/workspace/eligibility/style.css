@@ -1,0 +1,12 @@
+.workspace-eligibility .workspace-record progress {
+    width: 100%;
+    height: 12px;
+    accent-color: #17645e;
+}
+.workspace-eligibility .workspace-note {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.workspace-eligibility .workspace-note li {
+    margin-left: 1.25rem;
+}
