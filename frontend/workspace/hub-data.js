@@ -1,3 +1,8 @@
+import learningplans from "./learningplans/model.js";
+import salarygoals from "./salarygoals/model.js";
+import referrals from "./referrals/model.js";
+import applicationscore from "./applicationscore/model.js";
+import mockexams from "./mockexams/model.js";
 import followups from "./followups/model.js";
 import discussions from "./discussions/model.js";
 import credentials from "./credentials/model.js";
@@ -20,6 +25,11 @@ import networking from "./networking/model.js";
 import projects from "./projects/model.js";
 import { createStore } from './storage.js';
 export const catalog = [
+    { config: learningplans, label: "Learning milestone planner", page: "learningplans.html" },
+    { config: salarygoals, label: "Compensation goals", page: "salarygoals.html" },
+    { config: referrals, label: "Referral request tracker", page: "referrals.html" },
+    { config: applicationscore, label: "Application fit review", page: "applicationscore.html" },
+    { config: mockexams, label: "Mock assessment planner", page: "mockexams.html" },
     { config: followups, label: "Application follow-up tracker", page: "followups.html" },
     { config: discussions, label: "Group discussion practice", page: "discussions.html" },
     { config: credentials, label: "Certification progress", page: "credentials.html" },
