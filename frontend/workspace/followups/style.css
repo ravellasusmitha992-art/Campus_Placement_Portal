@@ -1,0 +1,14 @@
+.workspace-followups .workspace-record progress {
+    width: 100%;
+    height: 12px;
+    accent-color: #17645e;
+}
+.workspace-followups .workspace-note {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.workspace-followups .attention {
+    border-inline-start: 3px solid #a15c13;
+    padding-inline-start: 0.75rem;
+    font-weight: 600;
+}

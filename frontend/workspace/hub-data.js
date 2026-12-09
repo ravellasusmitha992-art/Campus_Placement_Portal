@@ -1,3 +1,8 @@
+import coding from "./coding/model.js";
+import expenses from "./expenses/model.js";
+import eligibility from "./eligibility/model.js";
+import documents from "./documents/model.js";
+import studyhours from "./studyhours/model.js";
 import planner from "./planner/model.js";
 import practice from "./practice/model.js";
 import offers from "./offers/model.js";
@@ -20,6 +25,11 @@ export const catalog = [
     { config: aptitude, label: 'Aptitude', page: "aptitude.html" },
     { config: networking, label: 'Networking', page: "networking.html" },
     { config: projects, label: 'Projects', page: "projects.html" },
+    { config: coding, label: "Coding challenge review", page: "coding.html" },
+    { config: expenses, label: "Interview expense planner", page: "expenses.html" },
+    { config: eligibility, label: "Drive eligibility evaluator", page: "eligibility.html" },
+    { config: documents, label: "Application document checklist", page: "documents.html" },
+    { config: studyhours, label: "Preparation time journal", page: "studyhours.html" },
 ];
 export function currentUser() {
     const user = session();
